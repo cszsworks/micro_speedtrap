@@ -4,24 +4,25 @@
 #include "SpeedtrapWeb.h"
 
 // =========================================
-// Pin configuration
+// nevhez szam hozzarendelese
 // =========================================
 
 #define SDA_PIN 21
 #define SCL_PIN 22
-
 #define XSHUT_1 19
 #define XSHUT_2 18
-
-#define ADDRESS_1 0x30
+#define ADDRESS_1 0x30 //kulon cimet kap a ket l2c
 #define ADDRESS_2 0x31
 
 // =========================================
-// Measurement configuration
+// Meresi parameterek:
+// - meresenkenti ido
+// - timeout
+// - minta max kora
 // =========================================
 
 constexpr uint32_t MEASUREMENT_INTERVAL_MS = 40;
-constexpr uint32_t PASS_TIMEOUT_US = 3000000;
+constexpr uint32_t PASS_TIMEOUT_US = 4000000;
 constexpr uint32_t MAX_SAMPLE_AGE_MS = 200;
 
 // =========================================
@@ -34,7 +35,7 @@ Adafruit_VL53L0X sensor2;
 SpeedtrapData data;
 
 // =========================================
-// Measurement state machine
+// Meres allapotai
 // =========================================
 
 enum class MeasurementState {
@@ -49,7 +50,7 @@ MeasurementState state = MeasurementState::IDLE;
 uint32_t firstTriggerTime = 0;
 
 // =========================================
-// Sensor state
+// Szenzor allapota
 // =========================================
 
 struct SensorState {
@@ -68,7 +69,7 @@ SensorState s1;
 SensorState s2;
 
 // =========================================
-// Sensor initialization
+// Szenzor inditasa
 // =========================================
 
 void disableSensor(int pin) {
@@ -160,7 +161,7 @@ void initializeSensors() {
 }
 
 // =========================================
-// Automatic calibration
+// Automatikus alapmeres
 // =========================================
 
 float calibrateSensor(Adafruit_VL53L0X& sensor) {
@@ -225,7 +226,7 @@ void calibrateSensors() {
 }
 
 // =========================================
-// Continuous sensor measurement
+// Folyamatos meres
 // =========================================
 
 void updateSensor(
@@ -289,7 +290,7 @@ bool sensorHealthy(const SensorState& sensor) {
 }
 
 // =========================================
-// Speed calculation
+// Sebesseg szamitasa
 // =========================================
 
 void registerPass(
@@ -335,7 +336,7 @@ void registerPass(
 }
 
 // =========================================
-// Measurement state machine
+// Meres allapotai
 // =========================================
 
 void processMeasurement() {
@@ -361,36 +362,31 @@ void processMeasurement() {
     switch (state) {
 
         // ---------------------------------
-        // Waiting for the first sensor
+        // Elso szenzorra var
         // ---------------------------------
 
         case MeasurementState::IDLE:
 
-            // Simultaneous detection is ambiguous
+            // ha az egyideju erzekeles nem egyertelmu a sensor1 triggerelodik
             if (rising1 && rising2) {
                 state = MeasurementState::WAIT_CLEAR;
             }
-
-            // Sensor 1 triggered first
             else if (rising1) {
                 firstTriggerTime = s1.triggerTime;
                 state = MeasurementState::WAIT_SENSOR_2;
 
                 Serial.println("Sensor 1 triggered");
             }
-
-            // Sensor 2 triggered first
             else if (rising2) {
                 firstTriggerTime = s2.triggerTime;
                 state = MeasurementState::WAIT_SENSOR_1;
 
                 Serial.println("Sensor 2 triggered");
             }
-
             break;
 
         // ---------------------------------
-        // Sensor 1 -> Sensor 2
+        // 1-es szenzorrol 2-esre
         // ---------------------------------
 
         case MeasurementState::WAIT_SENSOR_2:
@@ -413,7 +409,7 @@ void processMeasurement() {
             break;
 
         // ---------------------------------
-        // Sensor 2 -> Sensor 1
+        // 2-es szenzorrol 1-esre
         // ---------------------------------
 
         case MeasurementState::WAIT_SENSOR_1:
@@ -436,7 +432,7 @@ void processMeasurement() {
             break;
 
         // ---------------------------------
-        // Wait until both sensors are clear
+        // Var, amig mindketto szabad
         // ---------------------------------
 
         case MeasurementState::WAIT_CLEAR:
@@ -450,7 +446,7 @@ void processMeasurement() {
 }
 
 // =========================================
-// Update data for the HTTP server
+// Webes adatok frissitese
 // =========================================
 
 void updateWebData() {
@@ -514,7 +510,7 @@ void setup() {
 // =========================================
 
 void loop() {
-    // Read both sensors without blocking
+    // mindket sensor olvasasa
     updateSensor(sensor1, s1);
     updateSensor(sensor2, s2);
 
