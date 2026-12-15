@@ -5,8 +5,12 @@ ESP32-alapú sebességmérő két távolságérzékelővel. Ha egy tárgy egymá
 ## Miből készült
 
 - ESP32 fejlesztőpanel
+- 1 breadboard + csatlakozások
 - 2 db VL53L0X távolságérzékelő
-- PlatformIO
+- 3d tervezett, nyomtatott fix modul ház, LEGO kockákon
+- PlatformIO C++ Arduino library
+  <img width="1125" height="865" alt="image" src="https://github.com/user-attachments/assets/a24e57d9-3978-4e1a-bf31-a9903ecbecce" />
+
 
 ## Bekötés
 
