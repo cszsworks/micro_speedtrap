@@ -22,6 +22,9 @@ Az alapértelmezett ESP32 lábkiosztás:
 |1. érzékelő XSHUT - GPIO 19 
 |2. érzékelő XSHUT - GPIO 18 
 
+<img width="1215" height="911" alt="image" src="https://github.com/user-attachments/assets/82864953-57cf-4e6d-bb66-864b4931b6f0" />
+
+
 ## Fordítás és feltöltés
 
 Nyisd meg a projektet PlatformIO-ban, válaszd ki az `esp32dev` környezetet, majd fordítsd és töltsd fel a programot. (Build majd Upload)
