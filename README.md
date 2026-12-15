@@ -1,6 +1,6 @@
 
 
-https://github.com/user-attachments/assets/d094e028-096a-4687-87fe-e613d9e4f52b
+
 
 # Micro Speedtrap
 
@@ -38,6 +38,8 @@ Nyisd meg a projektet PlatformIO-ban, válaszd ki az `esp32dev` környezetet, ma
 Bekapcsolás után az ESP32 `MicroSpeedtrap` néven Wi-Fi hálózatot indít. Csatlakozz hozzá a `speedtrap123` jelszóval, majd nyisd meg a soros monitorban kiírt IP-címet. Alapértelmezés szerint ez `192.168.4.1`.
 
 A weben látható az utolsó mért sebesség, az irány, a mérési idő, az érzékelők állapota és az áthaladások száma. A beállításoknál megadható a két érzékelő távolsága és az érzékelési küszöb.
+
+https://github.com/user-attachments/assets/d094e028-096a-4687-87fe-e613d9e4f52b
 
 ## FÁjlrendszer
 
