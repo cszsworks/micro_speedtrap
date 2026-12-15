@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/d094e028-096a-4687-87fe-e613d9e4f52b
+
 # Micro Speedtrap
 
 ESP32-alapú sebességmérő két távolságérzékelővel. Ha egy tárgy egymás után elhalad a két érzékelő előtt, a program a köztük eltelt időből kiszámolja a sebességét és a haladás irányát. Az eredményeket egy megnyitható weboldalon mutatja.
